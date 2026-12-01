@@ -35,7 +35,8 @@
     },
     {
       "slug": "retargeting-b2b-ciclo-de-venta-largo",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-11-30"
     },
     {
       "slug": "meta-ads-b2b-casos-de-uso",

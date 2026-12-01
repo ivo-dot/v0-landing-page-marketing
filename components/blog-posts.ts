@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "retargeting-b2b-ciclo-de-venta-largo",
+    title: "Retargeting B2B: una secuencia, no un solo anuncio",
+    excerpt:
+      "En B2B nadie compra en el primer clic. Cómo armar una secuencia de retargeting por etapa en vez de reimpactar a todos con el mismo anuncio.",
+    date: "2026-11-30",
+    dateLabel: "30 de noviembre, 2026",
+    reading: "8 min",
+    tag: "Paid Media",
+  },
+
+  {
     slug: "campanas-por-etapa-del-funnel-b2b",
     title: "Cómo estructurar campañas de Google Ads por etapa del funnel en B2B (TOFU/MOFU/BOFU)",
     excerpt:
