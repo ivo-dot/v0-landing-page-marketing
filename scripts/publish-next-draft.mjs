@@ -26,7 +26,11 @@ function todayInfo() {
 
 function esc(str) {
   // Escape for safe embedding inside a JS template literal / string in the generated file.
-  return String(str).replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")
+  return String(str)
+    .replace(/\\/g, "\\\\")
+    .replace(/`/g, "\\`")
+    .replace(/\$\{/g, "\\${")
+    .replace(/"/g, '\\"')
 }
 
 function jsonLdScript(varName, expr) {
