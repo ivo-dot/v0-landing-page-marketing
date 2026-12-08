@@ -40,7 +40,8 @@
     },
     {
       "slug": "meta-ads-b2b-casos-de-uso",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-08"
     },
     {
       "slug": "dashboard-marketing-ads-crm",

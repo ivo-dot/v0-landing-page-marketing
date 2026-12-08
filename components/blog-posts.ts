@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "meta-ads-b2b-casos-de-uso",
+    title: "Meta Ads B2B: sí funciona, pero no para lo que pensás (casos de uso reales)",
+    excerpt:
+      "Meta Ads en B2B no reemplaza a Google Ads ni a LinkedIn. Funciona cuando lo usás para lo que sirve: remarketing, awareness de marca y ciclos de venta cortos. Casos reales y datos.",
+    date: "2026-12-08",
+    dateLabel: "8 de diciembre, 2026",
+    reading: "9 min",
+    tag: "Paid Media",
+  },
+
+  {
     slug: "retargeting-b2b-ciclo-de-venta-largo",
     title: "Retargeting B2B: una secuencia, no un solo anuncio",
     excerpt:
