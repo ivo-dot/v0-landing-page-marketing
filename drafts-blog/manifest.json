@@ -44,7 +44,8 @@
     },
     {
       "slug": "dashboard-marketing-ads-crm",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-15"
     },
     {
       "slug": "atribucion-multitouch-b2b",
