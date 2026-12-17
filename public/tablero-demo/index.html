@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero demo · Didakto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#f4f1ea; --paper-2:#ebe7dc; --paper-3:#e2ddcf; --bar:#d9d4c7;
+    --ink:#0e0e0c; --ink-2:rgba(14,14,12,.60); --ink-3:rgba(14,14,12,.38);
+    --line:rgba(14,14,12,.13); --line-2:rgba(14,14,12,.22);
+    --green:#1ae86a; --green-on:#071a0f; --ok:#0a7d35; --warn:#a15c00; --bad:#b42318;
+    --display:Archivo,"Arial Black",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.55; }
+  .wrap { max-width:1360px; margin:0 auto; padding:40px 22px 100px; }
+  @media (min-width:900px) { .wrap { padding:56px 56px 120px; } }
+
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; }
+  .eyebrow { font:600 11.5px/1.3 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); display:inline-flex; align-items:center; gap:10px; }
+  .eyebrow::before { content:""; width:24px; height:1.5px; background:var(--green); }
+  h1 { font:900 46px/.95 var(--display); letter-spacing:-.035em; margin:12px 0 0; }
+  @media (min-width:900px) { h1 { font-size:72px; } }
+  h1 em, h2 em { font-family:var(--serif); font-weight:400; font-style:italic; letter-spacing:0; }
+  .status { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; font-size:12.5px; color:var(--ink-2); }
+  .src { display:inline-flex; align-items:center; gap:6px; }
+  .src::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--ok); }
+  .src.part::before { background:var(--warn); }
+  .btn { display:inline-flex; align-items:center; gap:8px; font:600 12.5px/1 var(--sans); padding:10px 16px; border-radius:100px; background:transparent; color:var(--ink); border:1px solid var(--line-2); cursor:pointer; }
+  .btn:hover { background:var(--ink); color:var(--paper); }
+  .btn.spin svg { animation:sp .8s linear infinite; } @keyframes sp { to { transform:rotate(360deg); } }
+
+  .filters { position:sticky; top:0; z-index:5; background:rgba(244,241,234,.94); backdrop-filter:blur(6px); margin:34px -8px 0; padding:14px 8px; border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; }
+  .f { display:flex; flex-direction:column; gap:5px; }
+  .f > span { font:600 10.5px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
+  select, input[type=date] { font:500 13.5px/1.2 var(--sans); color:var(--ink); background:var(--paper); border:1px solid var(--line-2); border-radius:10px; padding:8px 10px; min-height:37px; }
+  select:focus-visible, input:focus-visible, .tag:focus-visible, .btn:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  .tags { display:flex; gap:6px; }
+  .tag { font:500 12.5px/1 var(--sans); color:var(--ink-2); border:1px solid var(--line-2); border-radius:100px; padding:10px 14px; background:transparent; cursor:pointer; }
+  .tag.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .cmp { font-size:12.5px; color:var(--ink-2); margin-left:auto; align-self:center; }
+
+  .lede { font-size:19px; line-height:1.5; max-width:72ch; margin:30px 0 0; }
+  .lede b { font-weight:700; }
+  section { margin-top:56px; }
+  .sh { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; padding-bottom:12px; border-bottom:1px solid var(--line-2); margin-bottom:22px; }
+  h2 { font:800 30px/1.05 var(--display); letter-spacing:-.025em; margin:0; }
+  .sh p { margin:0; font-size:13px; color:var(--ink-2); max-width:60ch; }
+  .badge { font:600 10.5px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--line-2); color:var(--ink-2); padding:5px 8px; border-radius:4px; white-space:nowrap; }
+  .badge.snap { border-color:var(--warn); color:var(--warn); }
+
+  .kpis { display:grid; grid-template-columns:repeat(1,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  @media (min-width:640px) { .kpis { grid-template-columns:repeat(3,1fr); } }
+  .kpi { background:var(--paper); padding:20px 22px; min-height:128px; }
+  .kpi .l { font:600 11px/1.3 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); display:flex; justify-content:space-between; gap:8px; }
+  .kpi .v { font:900 40px/1 var(--display); letter-spacing:-.03em; margin:12px 0 8px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .kpi .v small { font:700 15px/1 var(--display); margin-left:4px; letter-spacing:0; }
+  .kpi .v.pd { font:italic 400 32px/1 var(--serif); color:var(--ink-3); letter-spacing:0; }
+  .kpi .c { font-size:12.5px; color:var(--ink-2); }
+  .kpi.hi .v span.n { background:var(--green); color:var(--green-on); padding:3px 8px 1px; margin-left:-8px; }
+  .dl { font-weight:600; white-space:nowrap; } .dl.ok { color:var(--ok); } .dl.bad { color:var(--bad); } .dl.na { color:var(--ink-3); font-weight:500; }
+
+  .grid2 { display:grid; grid-template-columns:1fr; gap:40px; }
+  @media (min-width:1000px) { .grid2 { grid-template-columns:1fr 1fr; } .grid2.w { grid-template-columns:1.6fr 1fr; } }
+  .ct { font:600 11px/1.3 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--ink-2); margin:0 0 12px; }
+  .chart { position:relative; }
+  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12.5px; color:var(--ink-2); margin-bottom:8px; }
+  .legend i { display:inline-block; width:12px; height:12px; vertical-align:-1px; margin-right:6px; }
+  .legend i.ln { height:0; width:20px; border-top:2.5px solid var(--ink); vertical-align:3px; }
+  .legend i.dash { border-top-style:dashed; }
+  .tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--paper); font-size:12.5px; line-height:1.45; padding:8px 10px; border-radius:8px; white-space:nowrap; transform:translate(-50%,-110%); opacity:0; transition:opacity .12s; }
+  .tip b { color:var(--green); font-weight:600; }
+
+  .donut { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+  .donut svg { flex:0 0 210px; width:210px; }
+  .dleg { flex:1; min-width:220px; }
+  .dleg div { display:flex; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .dleg span.sw { width:11px; height:11px; flex:0 0 11px; transform:translateY(1px); }
+  .dleg span.nm { flex:1; }
+  .dleg b { font-variant-numeric:tabular-nums; }
+  .dleg em { font-style:normal; width:48px; text-align:right; color:var(--ink-2); font-size:13px; }
+
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  th { text-align:right; font:600 10.5px/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); padding:10px 10px; border-bottom:1px solid var(--ink); white-space:nowrap; cursor:pointer; user-select:none; }
+  th:first-child, td:first-child { text-align:left; padding-left:0; }
+  th.on { color:var(--ink); }
+  td { text-align:right; padding:12px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td:first-child { white-space:normal; min-width:240px; }
+  td small { display:block; color:var(--ink-3); font-size:12px; }
+  tbody tr { cursor:pointer; } tbody tr:hover { background:var(--paper-2); }
+  tbody tr.sel { background:var(--paper-3); }
+  tfoot td { font-weight:700; border-top:1.5px solid var(--ink); border-bottom:0; }
+  .mark { background:var(--green); color:var(--green-on); padding:2px 7px; font-weight:700; }
+  .mini { display:inline-block; width:90px; height:6px; background:var(--paper-3); border-radius:3px; vertical-align:middle; margin-left:8px; position:relative; }
+  .mini i { position:absolute; left:0; top:0; bottom:0; background:var(--ink); border-radius:3px; }
+  .note { font-size:12.5px; color:var(--ink-2); margin:12px 0 0; max-width:90ch; }
+  .note b { color:var(--ink); }
+
+  .ghosts { display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:700px) { .ghosts { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1150px) { .ghosts { grid-template-columns:repeat(4,1fr); } }
+  .gh { border:1px dashed var(--line-2); border-radius:14px; padding:18px 20px; background:rgba(235,231,220,.5); display:flex; flex-direction:column; gap:8px; min-height:300px; }
+  .gh h4 { font:800 18px/1.15 var(--display); margin:0; }
+  .gh p { margin:0; font-size:13px; color:var(--ink-2); }
+  .gh .fld { margin-top:auto; font:600 10.5px/1.4 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  .gh svg { width:100%; height:auto; margin:8px 0; }
+  details { margin-top:56px; border-top:1px solid var(--line-2); padding-top:16px; }
+  summary { cursor:pointer; font:800 20px/1.2 var(--display); letter-spacing:-.01em; }
+  details ol { padding-left:20px; max-width:90ch; } details li { margin:8px 0; }
+  .empty { padding:40px 0; text-align:center; color:var(--ink-2); }
+  footer { margin-top:60px; font-size:12px; color:var(--ink-3); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Didakto · Performance marketing</div>
+      <h1>Cliente <em>industrial</em></h1>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+      <div class="status" id="status">
+        <span id="upd"></span>
+        <span class="src">Meta Ads</span><span class="src">Google Ads</span><span class="src part" title="Hoy: capturas del dashboard. Conexión directa en curso.">Salesforce (capturas)</span>
+      </div>
+      <button class="btn" id="refresh" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>Actualizar datos</button>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtros">
+    <label class="f"><span>País</span>
+      <select id="f-pais" aria-label="País">
+        <option value="CO">País A</option>
+        <option disabled>País B</option><option disabled>País C</option>
+      </select></label>
+    <label class="f"><span>Período</span>
+      <select id="f-preset" aria-label="Período">
+        <option value="nov">Noviembre 2026</option><option value="oct">Octubre 2026</option><option value="sep">Septiembre 2026</option>
+        <option value="l30">Últimos 30 días</option><option value="l90">Últimos 90 días</option><option value="custom">Personalizado</option>
+      </select></label>
+    <label class="f"><span>Desde</span><input type="date" id="f-desde" min="2026-09-01" max="2026-12-01"></label>
+    <label class="f"><span>Hasta</span><input type="date" id="f-hasta" min="2026-09-01" max="2026-12-01"></label>
+    <div class="f"><span>Canal</span><div class="tags" id="f-canal">
+      <button class="tag on" data-v="" type="button">Todos</button><button class="tag" data-v="Meta" type="button">Meta</button><button class="tag" data-v="Google" type="button">Google</button>
+    </div></div>
+    <label class="f"><span>Campaña</span><select id="f-camp" aria-label="Campaña"></select></label>
+    <div class="cmp" id="cmp"></div>
+  </div>
+
+  <p class="lede" id="lede"></p>
+
+  <section id="resumen">
+    <div class="sh"><h2>Del lead a la <em>venta</em></h2><p>Medios (Meta y Google) y resultados comerciales (Salesforce) del período elegido, comparados con el período anterior (mes anterior, o igual cantidad de días).</p></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="evolucion">
+    <div class="sh"><h2>Inversión y <em>leads</em></h2><p id="evo-sub"></p></div>
+    <div class="grid2 w">
+      <div><div class="legend"><span><i style="background:var(--bar)"></i>Inversión (USD)</span><span><i class="ln"></i>Leads y contactos</span></div><div class="chart" id="ch-evo"></div></div>
+      <div><p class="ct">Oportunidades por mes · Salesforce</p><div class="legend"><span><i style="background:var(--green)"></i>Meses del período</span><span>Debajo: % lead → oportunidad (L→O)</span></div><div class="chart" id="ch-opps"></div></div>
+    </div>
+  </section>
+
+  <section id="canales">
+    <div class="sh"><h2>Por <em>canal</em></h2><p>Dónde se invierte y de dónde salen los resultados en el período.</p></div>
+    <div class="grid2">
+      <div><p class="ct">Inversión por canal</p><div id="d-inv"></div></div>
+      <div><p class="ct">Leads y contactos por campaña</p><div id="d-res"></div></div>
+    </div>
+  </section>
+
+  <section id="campanas">
+    <div class="sh"><h2>Qué campaña <em>funciona</em> mejor</h2><p>Clic en una fila para filtrar todo el tablero por esa campaña. Clic en un encabezado para ordenar.</p></div>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th data-k="nombre">Campaña</th><th data-k="inv">Inversión</th><th data-k="share">% inversión</th><th data-k="clics">Clics</th><th data-k="res">Leads / contactos</th><th data-k="cpr">Costo por resultado</th>
+    </tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="note"><b>Leads</b> = formularios de Meta. <b>Contactos</b> = conversiones de Google (WhatsApp, formulario y llamadas): cuentan clics, no personas, y no todos llegan a Salesforce.</p>
+  </section>
+
+  <section id="salesforce">
+    <div class="sh"><h2>Resultados en <em>Salesforce</em></h2><span class="badge snap">Foto al 02/12 · no filtra por fecha</span></div>
+    <div class="grid2">
+      <div><p class="ct">Embudo acumulado</p><div class="chart" id="ch-fun"></div></div>
+      <div><p class="ct">Estado de las oportunidades</p><div id="d-est"></div><p class="note">Salesforce separa Cerrada ganada, Cerrada perdida, Abierta y Valorizada. Con la conexión directa se ven las cuatro.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:40px">
+      <div><p class="ct">Leads en Salesforce por campaña</p><div class="chart" id="ch-sfl"></div></div>
+      <div><p class="ct">Oportunidades ganadas por país · LATAM</p><div id="d-latam"></div></div>
+    </div>
+  </section>
+
+  <section id="revisar">
+    <div class="sh"><h2>Dónde <em>revisar</em></h2><span class="badge">Próxima etapa · sin datos todavía</span></div>
+    <div class="ghosts" id="ghosts"></div>
+  </section>
+
+  <details id="como">
+    <summary>Cómo funciona en tiempo real</summary>
+    <ol>
+      <li><b>Medios:</b> al abrir el tablero (o con “Actualizar datos”) se consultan Meta y Google vía Mastermetrics, igual que el control de presupuesto. Caché de 10 minutos.</li>
+      <li><b>Salesforce:</b> la conexión trae leads y oportunidades con su campaña de origen, etapa, fecha de creación, monto y motivo de pérdida. Con eso todo lo de Salesforce pasa a filtrarse por fecha, canal y campaña.</li>
+      <li><b>Cruce:</b> cada campaña de plataforma se une con su campaña en Salesforce por nombre (ej. “Leads · Asistencia técnica” ↔ “CRM · Asistencia técnica Meta Ads”).</li>
+      <li><b>Moneda:</b> todo en USD. Las cuentas en moneda local se convierten con la tasa promedio de cada mes .</li>
+      <li><b>Un tablero por país:</b> mismo diseño; cambia el selector de país.</li>
+    </ol>
+  </details>
+
+  <footer><span>Didakto · Performance Marketing · Tablero demo con datos anonimizados</span><span id="foot-src"></span></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.DATA;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = (v, d = 0) => (v == null || !isFinite(v)) ? '—' : v.toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const usd = (v, d = 2) => (v == null || !isFinite(v)) ? '—' : nf(v, d) + ' USD';
+  const pct = (v, d = 1) => (v == null || !isFinite(v)) ? '—' : nf(v, d) + ' %';
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const C = { ink: '#0e0e0c', bar: '#d9d4c7', green: '#1ae86a', paper: '#f4f1ea', ink2: 'rgba(14,14,12,.60)', ink3: 'rgba(14,14,12,.38)', pie: ['#0e0e0c', '#8c877b', '#d9d4c7', '#b5ae9e', '#ebe7dc', '#5e5a51', '#c9c3b5', '#a39d8f'] };
+  const DAY = 86400000;
+  const toDate = (s) => new Date(s + 'T00:00:00Z');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const fmtD = (s) => { const d = toDate(s); return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; };
+  const MIN = D.rango.desde, MAX = D.rango.hasta;
+
+  // filas planas: una por campaña y día, en USD
+  const ROWS = [];
+  D.campanas.forEach((c) => c.d.forEach(([md, sp, cl, res]) => {
+    const date = `${D.year}-${md}`;
+    const usdv = c.moneda === 'COP' ? sp / D.trm[md.slice(0, 2)] : sp;
+    ROWS.push({ c, date, inv: usdv, clics: cl, res, leads: c.resultado === 'leads' ? res : 0, cont: c.resultado === 'contactos' ? res : 0 });
+  }));
+
+  const S = { desde: '2026-11-01', hasta: '2026-11-30', canal: '', camp: '', sort: 'inv', dir: -1 };
+
+  function filt(desde, hasta) {
+    return ROWS.filter((r) => r.date >= desde && r.date <= hasta && (!S.canal || r.c.canal === S.canal) && (!S.camp || r.c.id === S.camp));
+  }
+  const sum = (a, k) => a.reduce((t, r) => t + r[k], 0);
+
+  // Oportunidades de Salesforce en el período (dato mensual: si el período toma parte de un mes se prorratea y se marca ≈)
+  function oppsIn(desde, hasta) {
+    let tot = 0, aprox = false, any = false;
+    const a = toDate(desde), b = toDate(hasta);
+    Object.entries(D.salesforce.oportunidadesPorMes).forEach(([m, v]) => {
+      const ms = toDate(`${D.year}-${m}-01`);
+      const me = new Date(Date.UTC(D.year, +m, 0));
+      const cover = m === '12' ? toDate(MAX) : me; // diciembre: solo los días con dato
+      const s = a > ms ? a : ms, e = b < cover ? b : cover;
+      if (e < s) return;
+      const days = (e - s) / DAY + 1, full = (cover - ms) / DAY + 1;
+      tot += v * days / full; any = true;
+      if (days < full) aprox = true;
+    });
+    return any ? { v: Math.round(tot), aprox } : { v: null, aprox: false };
+  }
+  const sfApplies = () => S.canal !== 'Google' && !S.camp; // Salesforce no está abierto por campaña todavía
+
+  function agg(desde, hasta) {
+    const r = filt(desde, hasta);
+    const inv = sum(r, 'inv'), leads = sum(r, 'leads'), cont = sum(r, 'cont');
+    const camps = new Set(r.filter((x) => x.inv > 0.5).map((x) => x.c.id));
+    const o = oppsIn(desde, hasta);
+    return { rows: r, inv, leads, cont, res: leads + cont, camps: camps.size, opps: o.v, oppsAprox: o.aprox,
+      cpl: leads ? r.filter((x) => x.c.resultado === 'leads').reduce((t, x) => t + x.inv, 0) / leads : null };
+  }
+
+  function prevRange() {
+    const a = toDate(S.desde), b = toDate(S.hasta), len = (b - a) / DAY + 1;
+    const pb = new Date(a - DAY);
+    // mes calendario completo → se compara con el mes anterior completo
+    const fullMonth = a.getUTCDate() === 1 && new Date(+b + DAY).getUTCDate() === 1 && a.getUTCMonth() === b.getUTCMonth();
+    const pa = fullMonth ? new Date(Date.UTC(pb.getUTCFullYear(), pb.getUTCMonth(), 1)) : new Date(pb - (len - 1) * DAY);
+    if (iso(pa) < MIN) return null;
+    return [iso(pa), iso(pb)];
+  }
+
+  const delta = (cur, prev, goodUp = true) => {
+    if (cur == null || prev == null || !prev) return '<span class="dl na">sin período anterior</span>';
+    const d = (cur - prev) / prev * 100, up = d >= 0;
+    return `<span class="dl ${goodUp == null ? '' : (up === goodUp ? 'ok' : 'bad')}">${up ? '▲' : '▼'} ${nf(Math.abs(d), 1)} %</span> vs. anterior`;
+  };
+
+  // ---------------------------------------------------------------- render
+  function render() {
+    const A = agg(S.desde, S.hasta);
+    const pr = prevRange();
+    const P = pr ? agg(pr[0], pr[1]) : null;
+    const sf = sfApplies();
+    const days = (toDate(S.hasta) - toDate(S.desde)) / DAY + 1;
+    $('#cmp').textContent = pr ? `Comparado con ${fmtD(pr[0])} – ${fmtD(pr[1])}` : 'Sin período anterior con datos (desde el 1 de septiembre)';
+
+    // lede
+    const cpo = sf && A.opps ? A.inv / A.opps : null;
+    const campName = S.camp ? D.campanas.find((c) => c.id === S.camp).nombre : null;
+    let lede = `Del <b>${fmtD(S.desde)}</b> al <b>${fmtD(S.hasta)}</b>${S.canal ? ` en <b>${S.canal}</b>` : ''}${campName ? ` (campaña <b>${esc(campName.replace('[DDK] ', ''))}</b>)` : ''}: <b>${usd(A.inv, 0)}</b> de inversión`;
+    if (A.leads) lede += `, <b>${nf(A.leads)} leads</b> a <b>${usd(A.cpl)}</b> cada uno`;
+    if (A.cont) lede += `${A.leads ? ' y' : ','} <b>${nf(A.cont)} contactos</b> de Google`;
+    if (sf && A.opps != null) lede += `. En Salesforce se crearon <b>${A.oppsAprox ? '≈' : ''}${nf(A.opps)} oportunidades</b>: cada una costó <b>${usd(cpo)}</b>.`;
+    else lede += '.';
+    if (P && A.leads && P.leads) { const d = (A.leads / P.leads - 1) * 100; lede += ` Los leads ${d >= 0 ? 'subieron' : 'bajaron'} <b>${nf(Math.abs(d), 1)} %</b> frente al período anterior.`; }
+    $('#lede').innerHTML = lede;
+
+    // KPIs
+    const onlyCont = !A.leads && A.cont > 0;
+    const pend = (t) => ({ v: '<span>Pendiente</span>', pd: true, c: t });
+    const K = [
+      { l: 'Inversión', v: `<span class="n">${nf(A.inv, 2)}</span><small>USD</small>`, c: P ? delta(A.inv, P.inv, null) : delta(null) },
+      { l: 'Campañas con inversión', v: `<span class="n">${A.camps}</span>`, c: 'En el período elegido' },
+      onlyCont
+        ? { l: 'Contactos (Google)', v: `<span class="n">${nf(A.cont)}</span>`, c: P ? delta(A.cont, P.cont) : delta(null) }
+        : { l: 'Leads', v: `<span class="n">${nf(A.leads)}</span>`, c: (P ? delta(A.leads, P.leads) : delta(null)) + (A.cont ? ` · +${nf(A.cont)} contactos Google` : '') },
+      onlyCont
+        ? { l: 'Costo por contacto', v: `<span class="n">${nf(A.inv / A.cont, 2)}</span><small>USD</small>`, c: P && P.cont ? delta(A.inv / A.cont, P.inv / P.cont, false) : delta(null) }
+        : { l: 'Costo por lead (inversión Meta ÷ leads)', v: A.cpl == null ? '—' : `<span class="n">${nf(A.cpl, 2)}</span><small>USD</small>`, c: P ? delta(A.cpl, P.cpl, false) : delta(null) },
+      sf ? { l: 'Oportunidades', hi: true, v: `<span class="n">${A.oppsAprox ? '≈' : ''}${nf(A.opps)}</span>`, c: (P && P.opps != null ? delta(A.opps, P.opps) : delta(null)) + (A.oppsAprox ? ' · prorrateado por mes' : '') }
+         : pend('Salesforce todavía no separa por ' + (S.camp ? 'campaña' : 'canal')),
+      sf ? { l: 'Costo por oportunidad', v: `<span class="n">${nf(cpo, 2)}</span><small>USD</small>`, c: 'Inversión ÷ oportunidades' } : pend('Requiere oportunidades por canal'),
+      pend('Falta el valor por país en Salesforce'),
+      pend(`${nf(D.salesforce.acumulado.ganadas)} oportunidades ganadas en el acumulado`),
+      pend('Ventas ganadas ÷ inversión'),
+    ];
+    ['Pipeline (valor)', 'Ventas ganadas (valor)', 'ROAS'].forEach((l, i) => { K[6 + i].l = l; });
+    if (!sf) { K[4].l = 'Oportunidades'; K[5].l = 'Costo por oportunidad'; }
+    $('#kpis').innerHTML = K.map((k) => `<div class="kpi${k.hi ? ' hi' : ''}"><div class="l">${k.l}</div><div class="v${k.pd ? ' pd' : ''}">${k.v}</div><div class="c">${k.c}</div></div>`).join('');
+
+    // evolución
+    const gran = days <= 45 ? 'día' : 'semana';
+    const buckets = new Map();
+    for (let t = toDate(S.desde); t <= toDate(S.hasta); t = new Date(+t + DAY)) {
+      const k = gran === 'día' ? iso(t) : iso(new Date(+t - ((t.getUTCDay() + 6) % 7) * DAY));
+      if (!buckets.has(k)) buckets.set(k, { k, inv: 0, res: 0 });
+    }
+    A.rows.forEach((r) => {
+      const t = toDate(r.date);
+      const k = gran === 'día' ? r.date : iso(new Date(+t - ((t.getUTCDay() + 6) % 7) * DAY));
+      const b = buckets.get(k); if (b) { b.inv += r.inv; b.res += r.res; }
+    });
+    $('#evo-sub').textContent = `Por ${gran}. Barras: inversión en USD; línea: leads de Meta y contactos de Google.`;
+    combo($('#ch-evo'), [...buckets.values()], gran);
+    oppsChart($('#ch-opps'), sf);
+
+    // donuts
+    const byCanal = ['Meta', 'Google'].map((c) => [c, sum(A.rows.filter((r) => r.c.canal === c), 'inv')]);
+    donut($('#d-inv'), [...byCanal, ['TikTok y LinkedIn', 0]], { hi: 0, center: nf(A.inv, 0), sub: 'USD invertidos', fmt: (v) => usd(v, 0) });
+    const byCamp = D.campanas.map((c) => [c.nombre.replace('[DDK] ', ''), sum(A.rows.filter((r) => r.c.id === c.id), 'res')]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    donut($('#d-res'), byCamp.length ? byCamp : [['Sin resultados', 0]], { hi: 0, center: nf(A.res, 0), sub: 'leads y contactos' });
+
+    table(A);
+
+    // Salesforce (foto)
+    const ac = D.salesforce.acumulado;
+    funnel($('#ch-fun'), [['Leads', ac.leads, `${pct(ac.oportunidades / ac.leads * 100)} pasa a oportunidad`], ['Oportunidades', ac.oportunidades, `${pct(ac.ganadas / ac.oportunidades * 100)} se gana`], ['Ganadas', ac.ganadas, '']]);
+    donut($('#d-est'), [['Cerrada ganada', ac.ganadas], ['Perdidas, abiertas y valorizadas', ac.oportunidades - ac.ganadas]], { hi: -1, center: nf(ac.oportunidades), sub: 'oportunidades' });
+    hbars($('#ch-sfl'), D.salesforce.leadsPorCampana, S.camp ? D.campanas.find((c) => c.id === S.camp).sf : null);
+    donut($('#d-latam'), D.salesforce.latamGanadas, { hi: -1, center: nf(D.salesforce.latamGanadas.reduce((t, x) => t + x[1], 0)), sub: 'ganadas' });
+
+    $('#foot-src').textContent = 'Medios: Mastermetrics. Salesforce: capturas del dashboard Paid Media Performance Report. Google a USD con TRM promedio mensual.';
+  }
+
+  // ---------------------------------------------------------------- gráficos
+  function tipFor(box) { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return t; }
+
+  function combo(box, data, gran) {
+    const w = 820, h = 330, pl = 8, pr = 8, pt = 28, pb = 34, cw = w - pl - pr, ch = h - pt - pb;
+    if (!data.length) { box.innerHTML = '<p class="empty">Sin datos en el período.</p>'; return; }
+    const k = data.length, step = cw / k, bw = Math.max(step * .62, 1.5);
+    const bmax = Math.max(...data.map((d) => d.inv), 1), lmax = Math.max(...data.map((d) => d.res), 1);
+    const every = Math.ceil(k / 10);
+    let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Inversión y leads por ${gran}">`;
+    s += `<line x1="${pl}" x2="${w - pr}" y1="${pt + ch}" y2="${pt + ch}" stroke="${C.ink}"/>`;
+    data.forEach((d, i) => {
+      const bh = ch * .8 * d.inv / bmax, x = pl + step * i + (step - bw) / 2;
+      s += `<rect x="${x.toFixed(1)}" y="${(pt + ch - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${C.bar}"/>`;
+      if (i % every === 0) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${pt + ch + 20}" text-anchor="middle" font-size="12" fill="${C.ink2}">${fmtD(d.k)}</text>`;
+      s += `<rect class="hit" data-i="${i}" x="${(pl + step * i).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${ch}" fill="transparent"/>`;
+    });
+    const pts = data.map((d, i) => [pl + step * i + step / 2, pt + ch - ch * .92 * d.res / lmax]);
+    s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
+    if (k <= 16) pts.forEach((p, i) => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${C.ink}"/><text x="${p[0].toFixed(1)}" y="${(p[1] - 9).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${C.ink}">${nf(data[i].res)}</text>`; });
+    s += '</svg>';
+    box.innerHTML = s;
+    const tip = tipFor(box), svg = box.querySelector('svg');
+    svg.querySelectorAll('.hit').forEach((r) => {
+      r.addEventListener('mouseenter', () => {
+        const d = data[+r.dataset.i], bb = svg.getBoundingClientRect(), sc = bb.width / w;
+        tip.innerHTML = `${gran === 'semana' ? 'Semana del ' : ''}${fmtD(d.k)}<br>Inversión <b>${usd(d.inv, 0)}</b><br>Leads y contactos <b>${nf(d.res)}</b><br>Costo por resultado <b>${d.res ? usd(d.inv / d.res) : '—'}</b>`;
+        tip.style.left = Math.min(Math.max((+r.getAttribute('x') + step / 2) * sc, 90), bb.width - 90) + 'px'; tip.style.top = (pt + 20) * sc + 'px'; tip.style.opacity = 1;
+      });
+      r.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+    });
+  }
+
+  function oppsChart(box, sf) {
+    const months = Object.keys(D.salesforce.oportunidadesPorMes).filter((m) => m !== '12').sort();
+    const vals = months.map((m) => D.salesforce.oportunidadesPorMes[m]);
+    // lead → opp por mes (leads de Meta del mes, solo meses con datos diarios)
+    const rate = months.map((m) => {
+      const r = ROWS.filter((x) => x.date.slice(5, 7) === m && x.c.canal === 'Meta');
+      const l = sum(r, 'leads'); return l ? D.salesforce.oportunidadesPorMes[m] / l * 100 : null;
+    });
+    const sel = (m) => { const ms = `${D.year}-${m}-01`, me = iso(new Date(Date.UTC(D.year, +m, 0))); return S.desde <= me && S.hasta >= ms; };
+    const w = 480, h = 340, pt = 30, pb = 50, ch = h - pt - pb, step = w / months.length, bw = step * .56, vmax = Math.max(...vals);
+    let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Oportunidades creadas por mes">`;
+    s += `<line x1="0" x2="${w}" y1="${pt + ch}" y2="${pt + ch}" stroke="${C.ink}"/>`;
+    months.forEach((m, i) => {
+      const bh = ch * .78 * vals[i] / vmax, x = step * i + (step - bw) / 2;
+      s += `<rect x="${x.toFixed(1)}" y="${(pt + ch - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${sf && sel(m) ? C.green : C.bar}"/>`;
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${(pt + ch - bh - 8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="${C.ink}">${vals[i]}</text>`;
+      s += `<text x="${(x + bw / 2).toFixed(1)}" y="${pt + ch + 20}" text-anchor="middle" font-size="12.5" fill="${C.ink2}">${MES[+m - 1]}</text>`;
+    });
+    rate.forEach((v, i) => { if (v != null) s += `<text x="${(step * i + step / 2).toFixed(1)}" y="${pt + ch + 40}" text-anchor="middle" font-size="12" font-weight="600" fill="${C.ink}">${nf(v, 1)} %</text>`; });
+    s += `<text x="0" y="${pt + ch + 40}" font-size="11" fill="${C.ink3}">L→O</text>`;
+    s += '</svg>';
+    box.innerHTML = s + `<p class="note">${sf ? 'En verde, los meses del período elegido.' : 'Salesforce todavía no separa oportunidades por canal o campaña: se muestran todas.'} Lead → oportunidad usa los leads de Meta del mismo mes (septiembre en adelante).</p>`;
+  }
+
+  function donut(box, parts, { hi = 0, center = '', sub = '', fmt = (v) => nf(v) } = {}) {
+    const size = 210, r = 82, sw = 34, cx = 105, cy = 105, tot = parts.reduce((t, p) => t + p[1], 0) || 1;
+    let k = 0; const cols = parts.map((_, i) => i === hi ? C.green : C.pie[k++ % C.pie.length]);
+    let a0 = -Math.PI / 2, s = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(parts.map((p) => p[0] + ' ' + fmt(p[1])).join(', '))}">`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.bar}" stroke-width="${sw}" opacity=".35"/>`;
+    parts.forEach(([, v], i) => {
+      if (v <= 0) return;
+      const a1 = a0 + 2 * Math.PI * v / tot;
+      if (v / tot > .9999) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="${sw}"/>`;
+      else {
+        const L = a1 - a0 > Math.PI ? 1 : 0;
+        s += `<path d="M ${(cx + r * Math.cos(a0)).toFixed(2)} ${(cy + r * Math.sin(a0)).toFixed(2)} A ${r} ${r} 0 ${L} 1 ${(cx + r * Math.cos(a1)).toFixed(2)} ${(cy + r * Math.sin(a1)).toFixed(2)}" fill="none" stroke="${cols[i]}" stroke-width="${sw}"/>`;
+        s += `<line x1="${(cx + (r - sw / 2) * Math.cos(a1)).toFixed(2)}" y1="${(cy + (r - sw / 2) * Math.sin(a1)).toFixed(2)}" x2="${(cx + (r + sw / 2) * Math.cos(a1)).toFixed(2)}" y2="${(cy + (r + sw / 2) * Math.sin(a1)).toFixed(2)}" stroke="${C.paper}" stroke-width="2"/>`;
+      }
+      a0 = a1;
+    });
+    s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="28" fill="${C.ink}">${esc(center)}</text>`;
+    s += `<text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="11.5" fill="${C.ink2}">${esc(sub)}</text></svg>`;
+    const leg = parts.map(([nm, v], i) => `<div><span class="sw" style="background:${cols[i]}"></span><span class="nm">${esc(nm)}</span><b>${fmt(v)}</b><em>${nf(v / tot * 100)} %</em></div>`).join('');
+    box.innerHTML = `<div class="donut">${s}<div class="dleg">${leg}</div></div>`;
+  }
+
+  function funnel(box, steps) {
+    const w = 560, rh = 86, bh = 52, lw = 130, area = w - lw, vmax = steps[0][1];
+    let s = `<svg viewBox="0 0 ${w} ${rh * steps.length}" role="img" aria-label="Embudo de Salesforce">`;
+    steps.forEach(([lb, v, subt], i) => {
+      const bw = Math.max(area * v / vmax, area * .14), x = lw + (area - bw) / 2, y = i * rh;
+      const col = i === steps.length - 1 ? C.green : (i === 0 ? C.ink : C.bar);
+      s += `<rect x="${x.toFixed(1)}" y="${y + 4}" width="${bw.toFixed(1)}" height="${bh}" fill="${col}"/>`;
+      s += `<text x="${lw + area / 2}" y="${y + 4 + bh / 2 + 8}" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="22" fill="${i === 0 ? C.paper : C.ink}">${nf(v)}</text>`;
+      s += `<text x="0" y="${y + 4 + bh / 2 + 5}" font-size="14" font-weight="600" fill="${C.ink}">${esc(lb)}</text>`;
+      if (subt) s += `<text x="${lw + area / 2}" y="${y + rh - 10}" text-anchor="middle" font-size="12.5" fill="${C.ink2}">${esc(subt)}</text>`;
+    });
+    box.innerHTML = s + '</svg>';
+  }
+
+  function hbars(box, rows, hiName) {
+    const w = 620, rh = 34, lw = 250, area = w - lw - 70, vmax = Math.max(...rows.map((r) => r[1]));
+    let s = `<svg viewBox="0 0 ${w} ${rh * rows.length}" role="img" aria-label="Leads en Salesforce por campaña">`;
+    rows.forEach(([nm, v], i) => {
+      const y = i * rh, bw = Math.max(area * v / vmax, 2), on = hiName && nm === hiName;
+      s += `<text x="0" y="${y + rh / 2 + 4}" font-size="12.5" fill="${C.ink}">${esc(nm)}</text>`;
+      s += `<rect x="${lw}" y="${y + rh / 2 - 8}" width="${bw.toFixed(1)}" height="16" fill="${on ? C.green : (i === 0 ? C.ink : C.bar)}"/>`;
+      s += `<text x="${lw + bw + 8}" y="${y + rh / 2 + 4}" font-size="12.5" font-weight="700" fill="${C.ink}">${nf(v)}${i === 0 ? ' (aprox.)' : ''}</text>`;
+    });
+    box.innerHTML = s + '</svg>';
+  }
+
+  function table(A) {
+    const by = D.campanas.map((c) => {
+      const r = A.rows.filter((x) => x.c.id === c.id);
+      const inv = sum(r, 'inv'), res = sum(r, 'res');
+      return { c, nombre: c.nombre, inv, clics: sum(r, 'clics'), res, cpr: res ? inv / res : null, share: A.inv ? inv / A.inv * 100 : 0 };
+    }).filter((x) => x.inv > 0.5 || x.res > 0);
+    by.sort((a, b) => { const va = a[S.sort], vb = b[S.sort]; if (va == null) return 1; if (vb == null) return -1; return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * S.dir; });
+    const leadsRows = by.filter((x) => x.c.resultado === 'leads' && x.res > 0);
+    const best = leadsRows.length ? leadsRows.reduce((a, b) => (b.cpr < a.cpr ? b : a)) : null;
+    $('#tbl tbody').innerHTML = by.length ? by.map((x) => `<tr data-id="${x.c.id}" class="${S.camp === x.c.id ? 'sel' : ''}" tabindex="0">
+      <td><b>${esc(x.nombre.replace('[DDK] ', ''))}</b><small>${x.c.canal} · ${esc(x.c.tipo)}</small></td>
+      <td>${usd(x.inv)}</td><td>${nf(x.share, 1)} %<span class="mini"><i style="width:${Math.min(x.share, 100)}%"></i></span></td>
+      <td>${nf(x.clics)}</td><td>${nf(x.res)} <small style="display:inline">${x.c.resultado}</small></td>
+      <td>${x.cpr == null ? '—' : (best && x === best ? `<span class="mark">${usd(x.cpr)}</span>` : usd(x.cpr))}</td></tr>`).join('')
+      : `<tr><td colspan="6" class="empty">Sin campañas con datos en el período.</td></tr>`;
+    $('#tbl tfoot').innerHTML = `<tr><td>Total</td><td>${usd(A.inv)}</td><td>100 %</td><td>${nf(sum(A.rows, 'clics'))}</td><td>${nf(A.res)}</td><td>${A.res ? usd(A.inv / A.res) : '—'}</td></tr>`;
+    document.querySelectorAll('#tbl th').forEach((th) => th.classList.toggle('on', th.dataset.k === S.sort));
+    document.querySelectorAll('#tbl tbody tr[data-id]').forEach((tr) => {
+      const go = () => { S.camp = S.camp === tr.dataset.id ? '' : tr.dataset.id; syncCamp(); render(); };
+      tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    });
+  }
+
+  // ---------------------------------------------------------------- "dónde revisar" (estructura)
+  const gb = (vals, horiz) => {
+    let s = '<svg viewBox="0 0 300 150" aria-hidden="true">';
+    vals.forEach((v, i) => {
+      if (horiz) s += `<rect x="0" y="${i * 36 + 4}" width="${300 * v}" height="24" fill="${C.bar}"/>`;
+      else { const bw = 300 / vals.length; s += `<rect x="${i * bw + bw * .18}" y="${150 - 150 * v}" width="${bw * .64}" height="${150 * v}" fill="${C.bar}"/>`; }
+    });
+    return s + '</svg>';
+  };
+  $('#ghosts').innerHTML = [
+    ['Leads sin contactar', '¿Cuántos leads siguen sin primer contacto y hace cuántos días?', 'estado del lead + fecha de último contacto', gb([.9, .62, .4, .25, .15])],
+    ['Oportunidades perdidas', '¿Por qué se pierden? Precio, sin respuesta, competencia, fuera de zona.', 'motivo de pérdida', gb([.95, .7, .45, .3], true)],
+    ['Oportunidades abiertas', '¿Cuántas llevan más de 30, 60 o 90 días sin avanzar?', 'etapa + fecha de creación', gb([.5, .8, .6, .35])],
+    ['Ventas por campaña', '¿Qué campaña trae ventas y no solo leads? Valor ganado y ROAS por campaña.', 'campaña de origen + monto ganado', gb([.85, .5, .3, .2, .1])],
+  ].map(([t, q, f, v]) => `<div class="gh"><h4>${t}</h4><p>${q}</p>${v}<div class="fld">Dato de Salesforce: ${f}</div></div>`).join('');
+
+  // ---------------------------------------------------------------- filtros
+  const PRE = { nov: ['2026-11-01', '2026-11-30'], oct: ['2026-10-01', '2026-10-31'], sep: ['2026-09-01', '2026-09-30'],
+    l30: [iso(new Date(+toDate(MAX) - 29 * DAY)), MAX], l90: [iso(new Date(+toDate(MAX) - 89 * DAY)), MAX] };
+  function syncDates() { $('#f-desde').value = S.desde; $('#f-hasta').value = S.hasta; }
+  function syncCamp() {
+    const sel = $('#f-camp');
+    sel.replaceChildren(new Option('Todas las campañas', ''), ...D.campanas.filter((c) => !S.canal || c.canal === S.canal).map((c) => new Option(c.nombre.replace('[DDK] ', '') + ' · ' + c.canal, c.id)));
+    if (S.camp && !D.campanas.some((c) => c.id === S.camp && (!S.canal || c.canal === S.canal))) S.camp = '';
+    sel.value = S.camp;
+  }
+  $('#f-preset').addEventListener('change', (e) => { const p = PRE[e.target.value]; if (p) { [S.desde, S.hasta] = p; syncDates(); render(); } });
+  ['#f-desde', '#f-hasta'].forEach((id) => $(id).addEventListener('change', (e) => {
+    const el = e.target; if (!el.value || !el.validity.valid) return;
+    if (id === '#f-desde') S.desde = el.value; else S.hasta = el.value;
+    if (S.desde > S.hasta) [S.desde, S.hasta] = [S.hasta, S.desde];
+    $('#f-preset').value = 'custom'; syncDates(); render();
+  }));
+  document.querySelectorAll('#f-canal .tag').forEach((b) => b.addEventListener('click', () => {
+    S.canal = b.dataset.v; document.querySelectorAll('#f-canal .tag').forEach((x) => x.classList.toggle('on', x === b)); syncCamp(); render();
+  }));
+  $('#f-camp').addEventListener('change', (e) => { S.camp = e.target.value; render(); });
+  document.querySelectorAll('#tbl th').forEach((th) => th.addEventListener('click', () => {
+    const k = th.dataset.k; S.dir = S.sort === k ? -S.dir : (k === 'nombre' ? 1 : -1); S.sort = k; render();
+  }));
+
+  // "Actualizar": en producción vuelve a consultar las fuentes; hoy recarga la foto del 02/12.
+  const updTxt = () => { const d = new Date(D.actualizado); $('#upd').textContent = 'Datos al ' + d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }); };
+  $('#refresh').addEventListener('click', () => {
+    const b = $('#refresh'); b.classList.add('spin'); b.disabled = true;
+    setTimeout(() => { b.classList.remove('spin'); b.disabled = false; updTxt(); render(); }, 700);
+  });
+
+  updTxt(); syncDates(); syncCamp(); render();
+})();
+</script>
+</body>
+</html>

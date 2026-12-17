@@ -12,7 +12,7 @@ declare global {
 
 // Guarda los parámetros de campaña de la primera visita de la sesión, para que lleguen
 // con el lead aunque la persona navegue antes de abrir el formulario.
-function campaignData(): Record<string, string> {
+export function campaignData(): Record<string, string> {
   const out: Record<string, string> = {}
   let saved: Record<string, string> = {}
   try { saved = JSON.parse(sessionStorage.getItem("dk_campaign") || "{}") } catch {}
