@@ -124,3 +124,11 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ── Tipografía y logo de la home 2026 en todo el sitio ── */
+:root{
+  --font-archivo:"Zalando Sans",Arial,sans-serif;
+  --font-instrument:"Zalando Sans",Arial,sans-serif;
+}
+.dk-logo{display:block;fill:currentColor;height:auto}
+.dk-logo .pt{fill:#1AE86A}

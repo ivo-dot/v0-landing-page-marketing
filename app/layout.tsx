@@ -1,29 +1,17 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Archivo, Instrument_Serif } from "next/font/google"
+import { Libre_Franklin } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import Script from "next/script"
 import "./globals.css"
 
-const inter = Inter({
+// Tipografía de la home 2026: Libre Franklin (texto) + Zalando Sans ancha (titulares, en globals.css).
+// Las variables --font-archivo / --font-instrument se mantienen por compatibilidad con los CSS de las landings.
+const franklin = Libre_Franklin({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
-  display: "swap",
-})
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "800", "900"],
-  variable: "--font-archivo",
-  display: "swap",
-})
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
   display: "swap",
 })
 
@@ -172,7 +160,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="dark">
-      <body className={`${inter.variable} ${archivo.variable} ${instrumentSerif.variable} font-sans antialiased`}>
+      <body className={`${franklin.variable} font-sans antialiased`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

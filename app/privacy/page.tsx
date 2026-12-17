@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { DidaktoLogo } from "@/components/didakto-logo"
 
 const URL = "https://didaktomarketing.com/privacy"
 const EMAIL = "ivo@didaktomarketing.com"
@@ -168,8 +169,7 @@ export default function PrivacyPage() {
       <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2">
-            <img src="/logo-didakto-iso.png" alt="Didakto" className="h-8 w-8" />
-            <span className="text-xl font-bold">Didakto</span>
+            <DidaktoLogo className="w-[120px]" />
           </Link>
           <Link href="/">
             <Button variant="ghost">Volver al inicio</Button>

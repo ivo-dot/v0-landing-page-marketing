@@ -7,6 +7,7 @@ import { SplitText } from "gsap/SplitText"
 import Lenis from "lenis"
 import { initLeadModal } from "./lead-form"
 import { LEAD_MODAL_HTML } from "./lead-form-html"
+import { DidaktoLogo } from "@/components/didakto-logo"
 
 /* Chrome compartido (nav + footer + modal) + animaciones GSAP/Lenis.
    Reutiliza el sistema de diseño de la home para páginas internas. */
@@ -206,13 +207,13 @@ export default function DkPage({ children }: { children: ReactNode }) {
       <div className="prog" id="prog" />
 
       <header className="nav" id="nav">
-        <a className="brand" href="/" aria-label="Didakto — inicio"><span className="iso" /></a>
+        <a className="brand" href="/" aria-label="Didakto, inicio"><DidaktoLogo /></a>
         <nav className="nav-links" aria-label="Principal">
-          <a href="/#servicios"><span data-t="Servicios">Servicios</span></a>
+          <a href="/#soluciones"><span data-t="Servicios">Servicios</span></a>
           <a href="/#casos"><span data-t="Casos">Casos</span></a>
-          <a href="/#proceso"><span data-t="Proceso">Proceso</span></a>
+          <a href="/#metodo"><span data-t="Método">Método</span></a>
           <a href="/blog"><span data-t="Blog">Blog</span></a>
-          <a href="/#faq"><span data-t="FAQ">FAQ</span></a>
+          <a href="/#contacto"><span data-t="Contacto">Contacto</span></a>
         </nav>
         <button className="btn mag" data-form data-cursor type="button">Agendar <span className="a">→</span></button>
       </header>
@@ -223,7 +224,7 @@ export default function DkPage({ children }: { children: ReactNode }) {
         <div className="wrap">
           <div className="foot-top">
             <div>
-              <a className="brand" href="/"><span className="iso" /><b style={{ fontFamily: "var(--font-archivo)", fontWeight: 800, letterSpacing: "-.04em", fontSize: 22 }}>Didakto</b></a>
+              <a className="brand" href="/" aria-label="Didakto, inicio"><DidaktoLogo /></a>
               <p style={{ marginTop: 16, color: "var(--ink2)", fontSize: 14, maxWidth: "30ch" }}>Generación de demanda B2B con criterio. Paid Media, datos e IA.</p>
             </div>
             <div className="foot-cols">

@@ -28,13 +28,13 @@
 /* ── NAV ── */
 .lp-nav{position:fixed;inset:0 0 auto 0;z-index:200;height:68px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad);border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
 .lp-nav.solid{background:rgba(244,241,234,.82);backdrop-filter:blur(16px) saturate(150%);border-bottom-color:var(--line)}
-.lp-nav .brand .iso{height:34px;width:34px}
+.lp-nav .brand .dk-logo{width:116px}
 .lp-nav-r{display:flex;align-items:center;gap:18px}
 .lp-nav .btn{padding:10px 18px;font-size:13px}
 .lp-wa-link{display:none;font-size:13px;font-weight:500;color:var(--ink2)}
 .lp-wa-link:hover{color:var(--ink)}
 @media(min-width:760px){.lp-wa-link{display:inline}}
-@media(max-width:420px){.lp-nav .brand b{display:none}}
+
 
 /* ── ENTRADA DEL HERO ── */
 .fx{opacity:0;transform:translateY(16px);animation:fxUp .8s var(--ease) forwards;animation-delay:calc(var(--base) + var(--d,0) * 1s - .35s)}
@@ -81,7 +81,7 @@
 
 .lp-proof{display:flex;gap:18px;align-items:center;margin-top:28px;padding:18px 20px;border:1px solid var(--line2);border-radius:18px;background:rgba(255,255,255,.45)}
 .lp-proof-v{display:flex;flex-direction:column;align-items:flex-start;line-height:1;flex:none}
-.lp-proof-v span{font-family:var(--font-instrument);font-style:italic;font-size:clamp(40px,5vw,56px);color:#0c9f4a}
+.lp-proof-v span{font-family:var(--font-instrument);font-style:normal;font-size:clamp(40px,5vw,56px);color:#0c9f4a;font-stretch:125%}
 .lp-proof-v small{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--ink3);margin-top:4px}
 .lp-proof p{font-size:13.5px;line-height:1.55;color:var(--ink2)}
 .lp-proof p b{color:var(--ink)}
@@ -124,7 +124,7 @@
 .lp-steps span.on{background:var(--green)}
 .lp-card-k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 .lp-ok{color:#0a7d35}
-.lp-card-t{font-family:var(--font-archivo);font-weight:900;letter-spacing:-.03em;line-height:1.02;font-size:clamp(25px,3vw,32px);margin:10px 0 8px}
+.lp-card-t{font-family:var(--font-archivo);font-weight:400;letter-spacing:-.04em;line-height:1.02;font-size:clamp(25px,3vw,32px);margin:10px 0 8px;font-stretch:125%}
 .lp-card-s{font-size:14px;line-height:1.55;color:var(--ink2);margin-bottom:18px}
 .lp-card label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
 .lp-card label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400}
@@ -166,7 +166,7 @@
 
 /* ── CABECERAS ── */
 .lp-head{max-width:780px}
-.lp-h2{font-family:var(--font-archivo);font-weight:900;letter-spacing:-.035em;line-height:.98;font-size:clamp(32px,5vw,62px);margin-top:18px}
+.lp-h2{font-family:var(--font-archivo);font-weight:400;letter-spacing:-.04em;line-height:.98;font-size:clamp(32px,5vw,62px);margin-top:18px;font-stretch:125%}
 .lp-head .lede{margin-top:20px}
 .lp .section{padding:80px 0}
 @media(min-width:760px){.lp .section{padding:120px 0}}
@@ -179,18 +179,18 @@
 .lp-impact-k{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .lp-impact-main{display:grid;gap:14px;align-items:center;margin-top:20px}
 @media(min-width:1000px){.lp-impact-main{grid-template-columns:auto auto 1fr;gap:34px}}
-.lp-impact-main .n{display:block;font-family:var(--font-archivo);font-weight:900;letter-spacing:-.04em;line-height:.95}
+.lp-impact-main .n{display:block;font-family:var(--font-archivo);font-weight:400;letter-spacing:-.04em;line-height:.95;font-stretch:125%}
 .lp-impact-a .n{font-size:clamp(34px,5vw,60px);color:rgba(244,241,234,.78)}
 .lp-impact-b .n{font-size:clamp(36px,10.4vw,84px);white-space:nowrap;color:var(--green)}
 @media(min-width:1000px){.lp-impact-b .n{font-size:clamp(56px,6.2vw,88px)}}
 .lp-impact-main small{display:block;margin-top:8px;font-size:14px;color:var(--ink2)}
-.lp-impact-arrow{font-family:var(--font-instrument);font-style:italic;font-size:clamp(34px,5vw,56px);color:var(--ink3);line-height:1}
+.lp-impact-arrow{font-family:var(--font-instrument);font-style:normal;font-size:clamp(34px,5vw,56px);color:var(--ink3);line-height:1;font-stretch:125%}
 @media(max-width:999px){.lp-impact-arrow{transform:rotate(90deg);width:fit-content}}
 .lp-impact-stats{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
 @media(min-width:760px){.lp-impact-stats{grid-template-columns:repeat(3,1fr);gap:28px;padding-top:24px}}
 .lp-impact-stats div{padding:16px 0;border-bottom:1px solid var(--line)}
 @media(min-width:760px){.lp-impact-stats div{border-bottom:none;padding:0}}
-.lp-impact-stats b{display:block;font-family:var(--font-instrument);font-style:italic;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1}
+.lp-impact-stats b{display:block;font-family:var(--font-instrument);font-style:normal;font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;font-stretch:125%}
 .lp-impact-stats span{display:block;margin-top:6px;font-size:13.5px;color:var(--ink2);line-height:1.45}
 .lp-impact-note{margin-top:22px;font-size:12px;line-height:1.55;color:var(--ink3);max-width:78ch}
 
@@ -209,10 +209,10 @@
 .lp-kpis{display:grid;gap:14px}
 .lp-kpi{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"v h" "v p";column-gap:22px;align-items:center;border:1px solid var(--line2);border-radius:20px;padding:22px 24px;background:rgba(255,255,255,.4);transition:border-color .3s,transform .4s var(--ease)}
 .lp-kpi:hover{border-color:var(--green);transform:translateY(-3px)}
-.lp-kpi .v{grid-area:v;font-family:var(--font-instrument);font-style:italic;font-size:clamp(46px,6vw,72px);line-height:1;color:#0c9f4a;min-width:2.3em}
-.lp-kpi h3{grid-area:h;font-family:var(--font-archivo);font-weight:800;font-size:20px;letter-spacing:-.02em;align-self:end}
+.lp-kpi .v{grid-area:v;font-family:var(--font-instrument);font-style:normal;font-size:clamp(46px,6vw,72px);line-height:1;color:#0c9f4a;min-width:2.3em;font-stretch:125%}
+.lp-kpi h3{grid-area:h;font-family:var(--font-archivo);font-weight:400;font-size:20px;letter-spacing:-.04em;align-self:end;font-stretch:125%}
 .lp-kpi p{grid-area:p;font-size:14px;color:var(--ink2);line-height:1.55;align-self:start;margin-top:4px}
-.lp-quote{margin-top:34px;max-width:62ch;font-family:var(--font-instrument);font-style:italic;font-size:clamp(22px,3vw,34px);line-height:1.25}
+.lp-quote{margin-top:34px;max-width:62ch;font-family:var(--font-instrument);font-style:normal;font-size:clamp(22px,3vw,34px);line-height:1.25;font-stretch:125%}
 .lp-quote cite{display:block;margin-top:14px;font:500 13px var(--font-inter),sans-serif;color:var(--ink3)}
 .lp-quote cite a{text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
 
@@ -251,8 +251,8 @@
 @media(min-width:760px){.lp-inc{grid-template-columns:repeat(3,1fr);border-top:none;gap:20px}}
 .lp-inc article{padding:26px 0;border-bottom:1px solid var(--line);transition:border-color .3s}
 @media(min-width:760px){.lp-inc article{border:1px solid var(--line);border-radius:20px;padding:28px 26px;transition:border-color .3s,background .3s}.lp-inc article:hover{border-color:var(--green);background:rgba(26,232,106,.05)}}
-.lp-inc span{font-family:var(--font-instrument);font-style:italic;color:var(--green);font-size:24px}
-.lp-inc h3{font-family:var(--font-archivo);font-weight:800;font-size:22px;letter-spacing:-.02em;margin:10px 0 8px}
+.lp-inc span{font-family:var(--font-instrument);font-style:normal;color:var(--green);font-size:24px;font-stretch:125%}
+.lp-inc h3{font-family:var(--font-archivo);font-weight:400;font-size:22px;letter-spacing:-.04em;margin:10px 0 8px;font-stretch:125%}
 .lp-inc p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
 
 /* ── PROCESO ── */
@@ -261,7 +261,7 @@
 .lp-proc li{padding:24px 0;border-bottom:1px solid var(--line);position:relative}
 @media(min-width:900px){.lp-proc li{border-bottom:none;border-top:2px solid var(--ink);padding-top:22px}.lp-proc li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:34%;background:var(--green)}}
 .lp-proc b{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.lp-proc h3{font-family:var(--font-archivo);font-weight:800;font-size:22px;letter-spacing:-.02em;margin:10px 0 8px}
+.lp-proc h3{font-family:var(--font-archivo);font-weight:400;font-size:22px;letter-spacing:-.04em;margin:10px 0 8px;font-stretch:125%}
 .lp-proc p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
 
 /* ── PARA QUIÉN + PRECIO ── */
@@ -273,17 +273,17 @@
 .lp-note{margin-top:22px;font-size:14px;color:var(--ink2);max-width:46ch}
 .lp-price{border:1px solid var(--line2);border-radius:24px;padding:32px 28px;background:linear-gradient(150deg,rgba(26,232,106,.14),var(--paper2) 62%)}
 .lp-price .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.lp-price .n{font-family:var(--font-archivo);font-weight:900;letter-spacing:-.04em;font-size:clamp(44px,6vw,72px);line-height:1;margin:14px 0}
+.lp-price .n{font-family:var(--font-archivo);font-weight:400;letter-spacing:-.04em;font-size:clamp(44px,6vw,72px);line-height:1;margin:14px 0;font-stretch:125%}
 .lp-price .n span{font-size:.3em;font-weight:600;letter-spacing:0;color:var(--ink2);margin-left:6px}
 .lp-price .s{font-size:14px;line-height:1.65;color:var(--ink2);margin-bottom:24px}
 
-.lp-callcard-t{font-family:var(--font-archivo);font-weight:900;letter-spacing:-.03em;line-height:1.02;font-size:clamp(28px,3.6vw,42px);margin:14px 0 14px}
+.lp-callcard-t{font-family:var(--font-archivo);font-weight:400;letter-spacing:-.04em;line-height:1.02;font-size:clamp(28px,3.6vw,42px);margin:14px 0 14px;font-stretch:125%}
 
 /* ── FAQ ── */
 .lp-faq-wrap{max-width:900px}
 .lp-faq{margin-top:38px;border-top:1px solid var(--line)}
 .lpq{border-bottom:1px solid var(--line)}
-.lpq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;text-align:left;font-family:var(--font-archivo);font-weight:600;font-size:clamp(16px,2.2vw,21px);letter-spacing:-.01em;transition:color .25s}
+.lpq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;text-align:left;font-family:var(--font-archivo);font-weight:600;font-size:clamp(16px,2.2vw,21px);letter-spacing:-.01em;transition:color .25s;font-stretch:125%}
 .lpq button:hover{color:#0c9f4a}
 .lpq i{flex:none;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;position:relative;transition:.3s}
 .lpq i::before,.lpq i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:1.6px;background:currentColor;transform:translateY(-50%)}
