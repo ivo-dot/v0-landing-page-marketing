@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "dashboard-marketing-ads-crm",
+    title: "Cómo armar un dashboard único de marketing con datos de Ads y CRM (sin exports manuales)",
+    excerpt:
+      "Cada semana bajando reportes de Google Ads, Meta y el CRM a Excel para armar un cuadro que ya está viejo cuando lo terminás. Así se arma un dashboard automatizado que une inversión, leads y ventas en un solo lugar.",
+    date: "2026-12-15",
+    dateLabel: "15 de diciembre, 2026",
+    reading: "8 min",
+    tag: "Data & Medición",
+  },
+
+  {
     slug: "retargeting-b2b-ciclo-de-venta-largo",
     title: "Retargeting B2B: una secuencia, no un solo anuncio",
     excerpt:
