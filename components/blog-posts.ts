@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "ia-para-escalar-creatividades-paid-media",
+    title: "Cómo usar IA para escalar creatividades de paid media sin perder consistencia de marca",
+    excerpt:
+      "La IA generativa permite producir 10x más variantes de creatividades para Meta, Google y LinkedIn Ads. El problema no es la velocidad: es que la mayoría termina con una marca irreconocible. Acá el proceso para escalar sin diluir identidad.",
+    date: "2026-12-28",
+    dateLabel: "28 de diciembre, 2026",
+    reading: "9 min",
+    tag: "IA & Medios",
+  },
+
+  {
     slug: "atribucion-multitouch-b2b",
     title: "Atribución multi-touch en ciclos de venta B2B largos: los modelos que sí sirven",
     excerpt:
@@ -22,6 +33,28 @@ export const POSTS: PostMeta[] = [
   },
 
   {
+    slug: "dashboard-marketing-ads-crm",
+    title: "Cómo armar un dashboard único de marketing con datos de Ads y CRM (sin exports manuales)",
+    excerpt:
+      "Cada semana bajando reportes de Google Ads, Meta y el CRM a Excel para armar un cuadro que ya está viejo cuando lo terminás. Así se arma un dashboard automatizado que une inversión, leads y ventas en un solo lugar.",
+    date: "2026-12-15",
+    dateLabel: "15 de diciembre, 2026",
+    reading: "8 min",
+    tag: "Data & Medición",
+  },
+
+  {
+    slug: "meta-ads-b2b-casos-de-uso",
+    title: "Meta Ads B2B: sí funciona, pero no para lo que pensás (casos de uso reales)",
+    excerpt:
+      "Meta Ads en B2B no reemplaza a Google Ads ni a LinkedIn. Funciona cuando lo usás para lo que sirve: remarketing, awareness de marca y ciclos de venta cortos. Casos reales y datos.",
+    date: "2026-12-08",
+    dateLabel: "8 de diciembre, 2026",
+    reading: "9 min",
+    tag: "Paid Media",
+  },
+
+  {
     slug: "retargeting-b2b-ciclo-de-venta-largo",
     title: "Retargeting B2B: una secuencia, no un solo anuncio",
     excerpt:
@@ -30,6 +63,17 @@ export const POSTS: PostMeta[] = [
     dateLabel: "30 de noviembre, 2026",
     reading: "8 min",
     tag: "Paid Media",
+  },
+
+  {
+    slug: "gtm-server-side-para-b2b",
+    title: "Server-side tracking (GTM Server-Side) para B2B: qué es y cuándo vale la pena migrarlo",
+    excerpt:
+      "GTM Server-Side no es un capricho técnico: es una forma de recuperar datos de conversión que hoy estás perdiendo por bloqueadores, Safari/ITP y cookies de terceros. Te explicamos cómo funciona y cuándo realmente conviene migrarlo en B2B.",
+    date: "2026-11-23",
+    dateLabel: "23 de noviembre, 2026",
+    reading: "9 min",
+    tag: "Data & Medición",
   },
 
   {
@@ -52,6 +96,17 @@ export const POSTS: PostMeta[] = [
     dateLabel: "9 de noviembre, 2026",
     reading: "7 min",
     tag: "Agencia & Estrategia",
+  },
+
+  {
+    slug: "landing-pages-b2b-elementos-conversion",
+    title: "Landing pages B2B: los 5 elementos que más mueven la conversión",
+    excerpt:
+      "Analizamos landings B2B reales y encontramos un patrón: cinco elementos explican casi toda la diferencia entre una landing que convierte al 2% y una que convierte al 8%. Acá están, con ejemplos concretos.",
+    date: "2026-11-04",
+    dateLabel: "4 de noviembre, 2026",
+    reading: "8 min",
+    tag: "Generación de leads",
   },
 
   {

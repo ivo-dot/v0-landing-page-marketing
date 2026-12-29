@@ -17,7 +17,8 @@
     },
     {
       "slug": "landing-pages-b2b-elementos-conversion",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-11-04"
     },
     {
       "slug": "reportes-que-sirven-vs-vanidad",
@@ -31,7 +32,8 @@
     },
     {
       "slug": "gtm-server-side-para-b2b",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-11-23"
     },
     {
       "slug": "retargeting-b2b-ciclo-de-venta-largo",
@@ -40,11 +42,13 @@
     },
     {
       "slug": "meta-ads-b2b-casos-de-uso",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-08"
     },
     {
       "slug": "dashboard-marketing-ads-crm",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-15"
     },
     {
       "slug": "atribucion-multitouch-b2b",
@@ -53,7 +57,8 @@
     },
     {
       "slug": "ia-para-escalar-creatividades-paid-media",
-      "published": false
+      "published": true,
+      "publishedDate": "2026-12-28"
     },
     {
       "slug": "geo-aeo-medir-recomendaciones-ia",
