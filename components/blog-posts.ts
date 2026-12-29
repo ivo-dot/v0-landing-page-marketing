@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "atribucion-multitouch-b2b",
+    title: "Atribución multi-touch en ciclos de venta B2B largos: los modelos que sí sirven",
+    excerpt:
+      "Last click miente en B2B. Repasamos qué modelos de atribución tienen sentido cuando el ciclo de venta dura meses y hay diez touchpoints antes del formulario.",
+    date: "2026-12-21",
+    dateLabel: "21 de diciembre, 2026",
+    reading: "9 min",
+    tag: "Data & Medición",
+  },
+
+  {
     slug: "retargeting-b2b-ciclo-de-venta-largo",
     title: "Retargeting B2B: una secuencia, no un solo anuncio",
     excerpt:
