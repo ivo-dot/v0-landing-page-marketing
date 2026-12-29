@@ -50,7 +50,7 @@ jobs:
 
           BRANCH="blog/publish-$SLUG"
           git checkout -b "$BRANCH"
-          git add drafts-blog/manifest.json "app/blog/$SLUG" components/blog-posts.ts
+          git add drafts-blog/manifest.json "app/blog/$SLUG" "components/blog-posts/$SLUG.json"
           git commit -m "blog: publicar \"$TITLE\""
           git push origin "$BRANCH"
 

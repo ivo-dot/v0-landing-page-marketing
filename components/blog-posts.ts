@@ -1,3 +1,6 @@
+import fs from "node:fs"
+import path from "node:path"
+
 export type PostMeta = {
   slug: string
   title: string
@@ -8,8 +11,9 @@ export type PostMeta = {
   tag: string
 }
 
-// Ordenados del más nuevo al más viejo.
-export const POSTS: PostMeta[] = [
+// Artículos anteriores a enero de 2027. No agregar nuevos acá: cada artículo nuevo tiene
+// su ficha en components/blog-posts/<slug>.json, así dos PR del blog no chocan entre sí.
+const BASE_POSTS: PostMeta[] = [
   {
     slug: "ia-para-escalar-creatividades-paid-media",
     title: "Cómo usar IA para escalar creatividades de paid media sin perder consistencia de marca",
@@ -303,6 +307,19 @@ export const POSTS: PostMeta[] = [
     tag: "LinkedIn Ads",
   },
 ]
+
+const META_DIR = path.join(process.cwd(), "components", "blog-posts")
+
+const newPosts: PostMeta[] = fs.existsSync(META_DIR)
+  ? fs
+      .readdirSync(META_DIR)
+      .filter((f) => f.endsWith(".json"))
+      .sort()
+      .map((f) => JSON.parse(fs.readFileSync(path.join(META_DIR, f), "utf8")) as PostMeta)
+  : []
+
+// Ordenados del más nuevo al más viejo.
+export const POSTS: PostMeta[] = [...newPosts, ...BASE_POSTS].sort((a, b) => b.date.localeCompare(a.date))
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug)
 export const otherPosts = (slug: string) => POSTS.filter((p) => p.slug !== slug)

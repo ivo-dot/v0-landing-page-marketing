@@ -1,6 +1,6 @@
 // Runs every Monday via .github/workflows/weekly-blog-publish.yml.
 // Takes the next unpublished draft from drafts-blog/manifest.json, generates the
-// real app/blog/<slug>/page.tsx, registers it in components/blog-posts.ts, and
+// real app/blog/<slug>/page.tsx, writes its card to components/blog-posts/<slug>.json, and
 // marks it published in the manifest. The workflow then opens a PR with the diff
 // so Ivo reviews before it goes live (Vercel auto-deploys on merge to main).
 import fs from "node:fs"
@@ -9,7 +9,7 @@ import path from "node:path"
 const ROOT = process.cwd()
 const DRAFTS_DIR = path.join(ROOT, "drafts-blog")
 const MANIFEST_PATH = path.join(DRAFTS_DIR, "manifest.json")
-const BLOG_POSTS_TS = path.join(ROOT, "components", "blog-posts.ts")
+const BLOG_META_DIR = path.join(ROOT, "components", "blog-posts")
 const BLOG_DIR = path.join(ROOT, "app", "blog")
 
 const MESES = [
@@ -53,6 +53,8 @@ function main() {
   const draftPath = path.join(DRAFTS_DIR, `${next.slug}.json`)
   const post = JSON.parse(fs.readFileSync(draftPath, "utf8"))
   const { iso, dateLabel } = todayInfo()
+  // La plantilla ya muestra keyTakeaway: si el borrador repite la caja al inicio, se quita.
+  const bodyHtml = post.bodyHtml.replace(/^\s*<div class="keytakeaway">[\s\S]*?<\/div>/, "")
 
   // --- 1. Generate app/blog/<slug>/page.tsx ---
   const faqsLiteral = JSON.stringify(post.faqs, null, 2)
@@ -84,7 +86,7 @@ export default function Page() {
           <b>Respuesta corta</b>
           <p dangerouslySetInnerHTML={{ __html: \`${esc(post.keyTakeaway)}\` }} />
         </div>
-        <div dangerouslySetInnerHTML={{ __html: \`${esc(post.bodyHtml)}\` }} />
+        <div dangerouslySetInnerHTML={{ __html: \`${esc(bodyHtml)}\` }} />
       </ArticlePage>
     </>
   )
@@ -95,25 +97,18 @@ export default function Page() {
   fs.mkdirSync(postDir, { recursive: true })
   fs.writeFileSync(path.join(postDir, "page.tsx"), pageTsx, "utf8")
 
-  // --- 2. Prepend entry to components/blog-posts.ts ---
-  const blogPostsSrc = fs.readFileSync(BLOG_POSTS_TS, "utf8")
-  const entry = `  {
-    slug: "${post.slug}",
-    title: "${esc(post.title)}",
-    excerpt:
-      "${esc(post.excerpt)}",
-    date: "${iso}",
-    dateLabel: "${dateLabel}",
-    reading: "${post.reading}",
-    tag: "${esc(post.tag)}",
-  },
-`
-  const marker = "export const POSTS: PostMeta[] = ["
-  if (!blogPostsSrc.includes(marker)) {
-    throw new Error("Could not find POSTS array marker in components/blog-posts.ts")
+  // --- 2. Write the post card to its own file (un archivo por artículo: evita conflictos entre PR) ---
+  const meta = {
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    date: iso,
+    dateLabel,
+    reading: post.reading,
+    tag: post.tag,
   }
-  const updatedBlogPosts = blogPostsSrc.replace(marker, marker + "\n" + entry)
-  fs.writeFileSync(BLOG_POSTS_TS, updatedBlogPosts, "utf8")
+  fs.mkdirSync(BLOG_META_DIR, { recursive: true })
+  fs.writeFileSync(path.join(BLOG_META_DIR, `${post.slug}.json`), JSON.stringify(meta, null, 2) + "\n", "utf8")
 
   // --- 3. Mark manifest entry as published ---
   next.published = true
