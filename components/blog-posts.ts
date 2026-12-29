@@ -11,6 +11,17 @@ export type PostMeta = {
 // Ordenados del más nuevo al más viejo.
 export const POSTS: PostMeta[] = [
   {
+    slug: "ia-para-escalar-creatividades-paid-media",
+    title: "Cómo usar IA para escalar creatividades de paid media sin perder consistencia de marca",
+    excerpt:
+      "La IA generativa permite producir 10x más variantes de creatividades para Meta, Google y LinkedIn Ads. El problema no es la velocidad: es que la mayoría termina con una marca irreconocible. Acá el proceso para escalar sin diluir identidad.",
+    date: "2026-12-28",
+    dateLabel: "28 de diciembre, 2026",
+    reading: "9 min",
+    tag: "IA & Medios",
+  },
+
+  {
     slug: "atribucion-multitouch-b2b",
     title: "Atribución multi-touch en ciclos de venta B2B largos: los modelos que sí sirven",
     excerpt:
