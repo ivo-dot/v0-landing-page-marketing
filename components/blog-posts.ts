@@ -22,6 +22,17 @@ export const POSTS: PostMeta[] = [
   },
 
   {
+    slug: "dashboard-marketing-ads-crm",
+    title: "Cómo armar un dashboard único de marketing con datos de Ads y CRM (sin exports manuales)",
+    excerpt:
+      "Cada semana bajando reportes de Google Ads, Meta y el CRM a Excel para armar un cuadro que ya está viejo cuando lo terminás. Así se arma un dashboard automatizado que une inversión, leads y ventas en un solo lugar.",
+    date: "2026-12-15",
+    dateLabel: "15 de diciembre, 2026",
+    reading: "8 min",
+    tag: "Data & Medición",
+  },
+
+  {
     slug: "meta-ads-b2b-casos-de-uso",
     title: "Meta Ads B2B: sí funciona, pero no para lo que pensás (casos de uso reales)",
     excerpt:
